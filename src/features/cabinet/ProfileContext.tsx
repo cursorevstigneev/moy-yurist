@@ -13,6 +13,7 @@ import { getItem, setItem } from '@/src/lib/storage';
 import {
   createEmptyCabinet,
   emptyVehicleDocuments,
+  normalizeCabinet,
   type ClientCabinet,
   type DocumentFile,
   type PersonalDocKey,
@@ -91,7 +92,10 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
         if (raw) {
           const parsed = JSON.parse(raw) as ClientCabinet;
           if (parsed?.userId === user.id) {
-            setCabinet(parsed);
+            const normalized = normalizeCabinet(parsed);
+            await persist(normalized);
+            if (cancelled) return;
+            setCabinet(normalized);
             setReady(true);
             return;
           }

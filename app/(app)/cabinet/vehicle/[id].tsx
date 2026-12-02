@@ -167,7 +167,7 @@ export default function VehicleDetailScreen() {
             key={key}
             label={vehicleDocLabels[key as VehicleDocKey]}
             file={vehicle[key as VehicleDocKey]}
-            allowFilePick={key === 'policy'}
+            allowFilePick={key === 'osago' || key === 'kasko'}
             onChange={(file) => setVehicleDoc(vehicle.id, key as VehicleDocKey, file)}
             onToggleUnreadable={(unreadable) =>
               markVehicleDocUnreadable(vehicle.id, key as VehicleDocKey, unreadable)

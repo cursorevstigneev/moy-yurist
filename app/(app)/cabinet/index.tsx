@@ -72,7 +72,7 @@ export default function CabinetHubScreen() {
         <View style={styles.emptyVehicles}>
           <Text style={styles.emptyTitle}>Пока нет автомобилей</Text>
           <Text style={styles.sectionBody}>
-            Добавьте ТС, чтобы загрузить СТС, полис и при необходимости ПТС с ДКП.
+            Добавьте ТС, чтобы загрузить СТС, ОСАГО, при необходимости КАСКО и ПТС с ДКП.
           </Text>
         </View>
       ) : (

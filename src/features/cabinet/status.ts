@@ -42,7 +42,8 @@ export function vehicleDocumentsList(vehicle: Vehicle): Array<DocumentFile | nul
   const base: Array<DocumentFile | null> = [
     vehicle.stsFront,
     vehicle.stsBack,
-    vehicle.policy,
+    vehicle.osago,
+    vehicle.kasko,
   ];
   if (!vehicle.registered) {
     base.push(vehicle.ptsFront, vehicle.ptsBack, vehicle.dkp);
@@ -57,7 +58,7 @@ export function vehicleFillStatus(vehicle: Vehicle): DocFillStatus {
 /**
  * DTP stage-1 readiness for a vehicle (indicator only).
  * Needs STS both sides, or (if unregistered) PTS both sides + DKP.
- * Passport / VU / policy do not gate.
+ * Passport / VU / ОСАГО / КАСКО do not gate.
  */
 export function isVehicleDtpReady(vehicle: Vehicle): boolean {
   const stsOk = isUploaded(vehicle.stsFront) && isUploaded(vehicle.stsBack);
@@ -118,7 +119,12 @@ export function countFilledSlots(files: Array<DocumentFile | null | undefined>):
 }
 
 export function vehicleSlotKeys(vehicle: Pick<Vehicle, 'registered'>): Array<keyof VehicleDocuments> {
-  const keys: Array<keyof VehicleDocuments> = ['stsFront', 'stsBack', 'policy'];
+  const keys: Array<keyof VehicleDocuments> = [
+    'stsFront',
+    'stsBack',
+    'osago',
+    'kasko',
+  ];
   if (!vehicle.registered) {
     keys.push('ptsFront', 'ptsBack', 'dkp');
   }

@@ -10,7 +10,8 @@ export const personalDocLabels: Record<PersonalDocKey, string> = {
 export const vehicleDocLabels: Record<VehicleDocKey, string> = {
   stsFront: 'СТС — лицевая сторона',
   stsBack: 'СТС — оборотная сторона',
-  policy: 'Страховой полис',
+  osago: 'Полис ОСАГО',
+  kasko: 'Полис КАСКО (если есть)',
   ptsFront: 'ПТС — лицевая сторона',
   ptsBack: 'ПТС — оборотная сторона',
   dkp: 'ДКП (договор купли-продажи)',

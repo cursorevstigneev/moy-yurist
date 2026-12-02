@@ -65,7 +65,7 @@ export async function captureDocumentPhoto(): Promise<DocumentFile> {
   return toDocumentFile(result.assets[0], 'photo');
 }
 
-/** PDF (or image file) for insurance policy via system document picker. */
+/** PDF (or image file) for ОСАГО / КАСКО via system document picker. */
 export async function pickPolicyFile(): Promise<DocumentFile> {
   const result = await DocumentPicker.getDocumentAsync({
     type: ['application/pdf', 'image/*'],

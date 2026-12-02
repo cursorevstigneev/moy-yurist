@@ -16,7 +16,7 @@ import { colors, spacing } from './theme';
 type Props = {
   label: string;
   file: DocumentFile | null;
-  /** When true, show camera + file picker actions (insurance policy). */
+  /** When true, show camera + file picker actions (ОСАГО / КАСКО). */
   allowFilePick?: boolean;
   onChange: (file: DocumentFile | null) => Promise<void> | void;
   onToggleUnreadable?: (unreadable: boolean) => Promise<void> | void;

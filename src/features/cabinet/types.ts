@@ -22,7 +22,10 @@ export type PersonalDocKey = keyof PersonalDocuments;
 export type VehicleDocuments = {
   stsFront: DocumentFile | null;
   stsBack: DocumentFile | null;
-  policy: DocumentFile | null;
+  /** ОСАГО — желательно, не блокирует старт ДТП */
+  osago: DocumentFile | null;
+  /** КАСКО — опционально, если есть */
+  kasko: DocumentFile | null;
   ptsFront: DocumentFile | null;
   ptsBack: DocumentFile | null;
   dkp: DocumentFile | null;
@@ -59,7 +62,8 @@ export function emptyVehicleDocuments(): VehicleDocuments {
   return {
     stsFront: null,
     stsBack: null,
-    policy: null,
+    osago: null,
+    kasko: null,
     ptsFront: null,
     ptsBack: null,
     dkp: null,
@@ -71,5 +75,41 @@ export function createEmptyCabinet(userId: string): ClientCabinet {
     userId,
     documents: emptyPersonalDocuments(),
     vehicles: [],
+  };
+}
+
+type LegacyVehicle = Partial<VehicleDocuments> & {
+  policy?: DocumentFile | null;
+  id: string;
+  title: string;
+  plate: string | null;
+  registered: boolean;
+  createdAt: number;
+  updatedAt: number;
+};
+
+/** Normalize persisted vehicles: legacy `policy` → `osago`. */
+export function normalizeCabinet(raw: ClientCabinet): ClientCabinet {
+  return {
+    ...raw,
+    documents: {
+      ...emptyPersonalDocuments(),
+      ...raw.documents,
+    },
+    vehicles: (raw.vehicles ?? []).map((vehicle) => {
+      const legacy = vehicle as LegacyVehicle;
+      const docs = emptyVehicleDocuments();
+      return {
+        ...vehicle,
+        ...docs,
+        stsFront: legacy.stsFront ?? null,
+        stsBack: legacy.stsBack ?? null,
+        osago: legacy.osago ?? legacy.policy ?? null,
+        kasko: legacy.kasko ?? null,
+        ptsFront: legacy.ptsFront ?? null,
+        ptsBack: legacy.ptsBack ?? null,
+        dkp: legacy.dkp ?? null,
+      };
+    }),
   };
 }
