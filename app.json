@@ -34,7 +34,16 @@
           "backgroundColor": "#F7F4EF"
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "«Мой юрист» использует камеру, чтобы фотографировать документы для личного кабинета.",
+          "photosPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
